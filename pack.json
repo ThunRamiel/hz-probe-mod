@@ -11,7 +11,6 @@
     }
   ],
   "licence": "MIT",
-  "licenceFile": "LICENSE",
   "class": "plugin",
   "topics": [
     "tools"
@@ -34,10 +33,6 @@
     {
       "src": "mod.toml",
       "dest": "game:/horizon/plugins/ramiel/loader-probe/mod.toml"
-    },
-    {
-      "src": "LICENSE",
-      "dest": null
     }
   ],
   "entry": [
