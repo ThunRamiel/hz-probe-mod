@@ -1,0 +1,88 @@
+{
+  "schema": 2,
+  "ident": "ramiel/loader-probe",
+  "title": "Loader Probe",
+  "rev": "1.0.0",
+  "blurb": "Does nothing. By Ramiel. Writes one line to a file when a game port loads it, to show the mod loader works.",
+  "credits": [
+    {
+      "who": "Ramiel",
+      "role": "author"
+    }
+  ],
+  "licence": "MIT",
+  "licenceFile": "LICENSE",
+  "class": "plugin",
+  "topics": [
+    "tools"
+  ],
+  "target": {
+    "game": "gta6",
+    "builds": [
+      "1.0.2.1"
+    ]
+  },
+  "place": [
+    {
+      "src": "hz_probe.dll",
+      "dest": "game:/horizon/plugins/ramiel/loader-probe/hz_probe.dll"
+    },
+    {
+      "src": "libhz_probe.so",
+      "dest": "game:/horizon/plugins/ramiel/loader-probe/libhz_probe.so"
+    },
+    {
+      "src": "mod.toml",
+      "dest": "game:/horizon/plugins/ramiel/loader-probe/mod.toml"
+    },
+    {
+      "src": "LICENSE",
+      "dest": null
+    }
+  ],
+  "entry": [
+    {
+      "file": "hz_probe.dll",
+      "kind": "pulse"
+    },
+    {
+      "file": "libhz_probe.so",
+      "kind": "pulse"
+    }
+  ],
+  "source": {
+    "repo": "https://github.com/ThunRamiel/hz-probe-mod",
+    "commit": "c2bbc93eaea010c516d8cd8e3306baa23d0f0b4c",
+    "build": {
+      "toolchain": "rustc stable",
+      "command": "cargo build --release --locked",
+      "reproducible": false,
+      "attestation": "github",
+      "workflow": ".github/workflows/release.yml",
+      "outputs": [
+        {
+          "file": "hz_probe.dll",
+          "sha256": "0251aeb4bd65637869ec7346c5a34aa4c12433505e834f5f16fc43ee88659c5a"
+        },
+        {
+          "file": "libhz_probe.so",
+          "sha256": "2b750b5d1aef540c3ca303c45428c6b2e545c330ab28580e8196f4289c033bfe"
+        }
+      ]
+    }
+  },
+  "permissions": [
+    "memory.read"
+  ],
+  "features": {
+    "menu": false,
+    "network": false
+  },
+  "requires": {
+    "ports": [
+      "darner",
+      "larp",
+      "pengvin"
+    ]
+  }
+}
