@@ -1,0 +1,7 @@
+name = "Loader Probe"
+version = "1.0.0"
+author = "Ramiel"
+description = "Does nothing. Writes one line to probe.txt when PengVIn loads it, to show the mod loader works."
+library = "libhz_probe.so"
+enabled = false
+abi = "1.0"

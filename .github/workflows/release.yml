@@ -1,0 +1,51 @@
+name: Release build
+# Builds hz_probe.dll and attests where it came from (GitHub build provenance), so HorizonMods can check the file against
+# this repository and commit.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked
+      - run: sha256sum target/release/libhz_probe.so | tee libhz_probe.sha256
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: target/release/libhz_probe.so
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libhz_probe
+          path: |
+            target/release/libhz_probe.so
+            libhz_probe.sha256
+            mod.toml
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked
+      - name: Hash
+        shell: bash
+        run: sha256sum target/release/hz_probe.dll | tee hz_probe.sha256
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: target/release/hz_probe.dll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hz_probe
+          path: |
+            target/release/hz_probe.dll
+            hz_probe.sha256
