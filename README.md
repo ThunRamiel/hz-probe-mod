@@ -9,6 +9,5 @@ so the pack declares `memory.read`, which this plugin does not actually use.
 
 Windows x64 only. MIT licence.
 
-One crate, two builds: on Windows it is `hz_probe.dll` (Darner's `mods` folder, the `xinput1_4.dll` proxy used for larp and its
-forks); on Linux it is `libhz_probe.so`, a PengVIn mod (ABI v1) with its `mod.toml`. The Linux line goes to the mod's data
+One crate, two builds: on Windows it is `hz_probe.dll` (loaded by larp's plugin loader, the `xinput1_4.dll` proxy); on Linux it is `libhz_probe.so`, a PengVIn mod (ABI v1) with its `mod.toml`. The Linux line goes to the mod's data
 folder, `<mods folder>/.pengvin/data/hz_probe/probe.txt`.

@@ -16,7 +16,7 @@
     "tools"
   ],
   "target": {
-    "game": "gta6",
+    "game": "horizon",
     "builds": [
       "1.0.2.1"
     ]
@@ -75,7 +75,6 @@
   },
   "requires": {
     "ports": [
-      "darner",
       "larp",
       "pengvin"
     ]
